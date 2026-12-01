@@ -89,8 +89,20 @@
       "input_tokens": 293493,
       "output_tokens": 38955,
       "files": 16000
+    },
+    {
+      "date": "2026-12-01T01:49:50.349978+00:00",
+      "input_tokens": 2099860,
+      "output_tokens": 182395,
+      "files": 19000
+    },
+    {
+      "date": "2026-12-01T01:52:58.491423+00:00",
+      "input_tokens": 321704,
+      "output_tokens": 22690,
+      "files": 20000
     }
   ],
-  "total_input_tokens": 26111669,
-  "total_output_tokens": 3608053
+  "total_input_tokens": 28533233,
+  "total_output_tokens": 3813138
 }
