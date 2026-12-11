@@ -1,0 +1,14 @@
+# Mantiene activa la base gratuita de Supabase (se pausa tras 7 días sin uso).
+# Requiere la variable del repositorio ASISTENTE_URL (p. ej. https://horus-asistente.vercel.app).
+# GitHub solo ejecuta los cron de la rama por defecto: funciona cuando esto llegue a main.
+name: keepalive-supabase
+on:
+  schedule:
+    - cron: '0 12 */3 * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    if: ${{ vars.ASISTENTE_URL != '' }}
+    steps:
+      - run: curl -fsS "${{ vars.ASISTENTE_URL }}/api/salud"
