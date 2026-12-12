@@ -34,6 +34,8 @@ def main():
 
     t0 = time.time()
     with psycopg.connect(url, autocommit=True) as conn, conn.cursor() as cur:
+        # Supabase corta las sentencias largas (statement_timeout); el COPY y el índice HNSW tardan más
+        cur.execute('set statement_timeout = 0')
         cur.execute(open(SCHEMA, encoding='utf-8').read())
         print('Esquema creado')
         with cur.copy('copy papers (paper_id, title, abstract, year, document_type, journal, doi, authors, '

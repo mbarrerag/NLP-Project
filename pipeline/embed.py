@@ -34,11 +34,16 @@ def normalize(vecs):
 def embed_local(texts, batch_size):
     import torch
     from sentence_transformers import SentenceTransformer
-    device = 'cuda' if torch.cuda.is_available() else 'cpu'
-    if device == 'cpu':
+    if torch.cuda.is_available():
+        device = 'cuda'
+    elif torch.backends.mps.is_available():
+        device = 'mps'  # Apple Silicon
+    else:
+        device = 'cpu'
         print('Aviso: sin GPU esto tarda horas. En Colab: Entorno de ejecución > Cambiar tipo > T4 GPU.')
     model = SentenceTransformer(EMBED_MODEL, device=device)
-    model.max_seq_length = 2048
+    # En MPS (memoria compartida) un tope más bajo evita quedarse sin RAM
+    model.max_seq_length = 1024 if device == 'mps' else 2048
     if device == 'cuda':
         model.half()
     # Ordenar por largo reduce el relleno y acelera mucho el lote
