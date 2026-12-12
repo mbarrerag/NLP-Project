@@ -15,6 +15,8 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import MiniGraph, { type GEdge, type GNode } from '@/components/MiniGraph';
 import Shell from '@/components/Shell';
@@ -56,9 +58,38 @@ const EXAMPLES = [
   'Which papers study hydrogen storage materials?',
 ];
 
-// Markdown mínimo: párrafos, viñetas, **negrita** y citas [n] clicables.
+// Fórmulas LaTeX: $$…$$ y \[…\] en bloque; $…$ y \(…\) en línea. El $ de apertura no
+// puede ir seguido de espacio ni el de cierre de un dígito, para no confundir precios ($5).
+const MATH_RE = /(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$(?!\s)[^$\n]+?(?<!\s)\$(?!\d))/g;
+
+function mathPart(part: string): { tex: string; display: boolean } | null {
+  if (part.length > 4 && part.startsWith('$$') && part.endsWith('$$')) return { tex: part.slice(2, -2), display: true };
+  if (part.startsWith('\\[') && part.endsWith('\\]')) return { tex: part.slice(2, -2), display: true };
+  if (part.startsWith('\\(') && part.endsWith('\\)')) return { tex: part.slice(2, -2), display: false };
+  if (part.length > 2 && part.startsWith('$') && part.endsWith('$')) return { tex: part.slice(1, -1), display: false };
+  return null;
+}
+
+function TexMath({ tex, display }: { tex: string; display: boolean }) {
+  const html = katex.renderToString(tex.trim(), { throwOnError: false, displayMode: display, strict: 'ignore' });
+  return (
+    <Box
+      component="span"
+      sx={display ? { display: 'block', overflowX: 'auto', my: 0.5 } : undefined}
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
+}
+
+// Markdown mínimo: párrafos, viñetas, **negrita**, fórmulas LaTeX y citas [n] clicables.
 function Answer({ text, onCite, valid }: { text: string; onCite: (n: number) => void; valid: number }) {
   const inline = (line: string, key: string) =>
+    line.split(MATH_RE).flatMap((seg, si) => {
+      const m = mathPart(seg);
+      if (m) return [<TexMath key={`${key}-m${si}`} tex={m.tex} display={m.display} />];
+      return rich(seg, `${key}-${si}`);
+    });
+  const rich = (line: string, key: string) =>
     line.split(/(\*\*[^*]+\*\*|\[\d+\])/g).map((part, i) => {
       const cite = part.match(/^\[(\d+)\]$/);
       if (cite) {
@@ -77,7 +108,9 @@ function Answer({ text, onCite, valid }: { text: string; onCite: (n: number) => 
       if (part.startsWith('**') && part.endsWith('**')) return <b key={`${key}-${i}`}>{part.slice(2, -2)}</b>;
       return <Fragment key={`${key}-${i}`}>{part}</Fragment>;
     });
-  const blocks = text.split(/\n{2,}/);
+  // Une en una sola línea las fórmulas de bloque que ocupan varias líneas.
+  const joined = text.replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]/g, (m) => m.replace(/\s*\n\s*/g, ' '));
+  const blocks = joined.split(/\n{2,}/);
   return (
     <>
       {blocks.map((block, bi) => {
