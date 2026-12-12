@@ -9,7 +9,7 @@ export async function* streamAnswer(system: string, messages: ChatMessage[]): As
   }
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('Falta GEMINI_API_KEY (Google AI Studio)');
-  const model = process.env.LLM_MODEL ?? 'gemini-2.5-flash-lite';
+  const model = process.env.LLM_MODEL ?? 'gemini-3.5-flash-lite';
   const res = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`,
     {

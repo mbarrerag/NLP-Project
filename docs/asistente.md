@@ -14,7 +14,7 @@ Plan completo: <https://claude.ai/artifact/DNtY7YW4tVZapZrE2SDecW>.
 | Supabase (gratis) | Nube | Postgres + pgvector: `papers` (con vector y full-text), `graph_nodes`, `graph_edges` |
 | `web/` | Vercel (gratis) | Next.js + MUI: front y API (`/api/chat`, `/api/stats`, `/api/papers`) |
 | Cloudflare Workers AI (gratis) | Nube | Embebe la **pregunta** con el mismo bge-m3 |
-| Google AI Studio | Nube | LLM que redacta la respuesta (`gemini-2.5-flash-lite` por defecto) |
+| Google AI Studio | Nube | LLM que redacta la respuesta (`gemini-3.5-flash-lite` por defecto) |
 
 ## 1. Cuentas y llaves
 
