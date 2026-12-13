@@ -37,7 +37,7 @@ export default function Answer({ text, onCite, valid }: { text: string; onCite: 
       return rich(seg, `${key}-${si}`);
     });
   const rich = (line: string, key: string) =>
-    line.split(/(\*\*[^*]+\*\*|\[\d+\])/g).map((part, i) => {
+    line.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\[\d+\])/g).map((part, i) => {
       const cite = part.match(/^\[(\d+)\]$/);
       if (cite) {
         const n = Number(cite[1]);
@@ -53,27 +53,51 @@ export default function Answer({ text, onCite, valid }: { text: string; onCite: 
         );
       }
       if (part.startsWith('**') && part.endsWith('**')) return <b key={`${key}-${i}`}>{part.slice(2, -2)}</b>;
+      if (part.length > 2 && part.startsWith('*') && part.endsWith('*')) return <i key={`${key}-${i}`}>{inline(part.slice(1, -1), `${key}-${i}i`)}</i>;
       return <Fragment key={`${key}-${i}`}>{part}</Fragment>;
     });
   // Une en una sola línea las fórmulas de bloque que ocupan varias líneas.
   const joined = text.replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]/g, (m) => m.replace(/\s*\n\s*/g, ' '));
-  const blocks = joined.split(/\n{2,}/);
+  // Agrupa las líneas en títulos (#…), listas (-, *, •, 1.) y párrafos, aunque no haya línea en blanco entre ellos.
+  type Grupo = { kind: 'h' | 'ul' | 'p'; lines: string[]; level?: number };
+  const grupos: Grupo[] = [];
+  for (const raw of joined.split('\n')) {
+    const l = raw.replace(/\s+$/, '');
+    if (!l.trim()) { grupos.push({ kind: 'p', lines: [] }); continue; }
+    const h = l.match(/^\s*(#{1,6})\s+(.*)$/);
+    if (h) { grupos.push({ kind: 'h', lines: [h[2].replace(/\s*#+\s*$/, '')], level: h[1].length }); continue; }
+    const li = l.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)$/);
+    const last = grupos[grupos.length - 1];
+    if (li) {
+      if (last && last.kind === 'ul') last.lines.push(li[1]);
+      else grupos.push({ kind: 'ul', lines: [li[1]] });
+      continue;
+    }
+    if (last && last.kind === 'p' && last.lines.length) last.lines.push(l);
+    else grupos.push({ kind: 'p', lines: [l] });
+  }
   return (
     <>
-      {blocks.map((block, bi) => {
-        const lines = block.split('\n');
-        if (lines.every((l) => /^\s*([-*•]|\d+\.)\s/.test(l))) {
+      {grupos.filter((g) => g.lines.length).map((g, bi) => {
+        if (g.kind === 'h') {
+          return (
+            <Typography key={bi} component="div" variant="subtitle2" sx={{ mt: 1.5, mb: 0.5, fontWeight: 700, color: HORUS.navy, fontSize: (g.level ?? 3) <= 2 ? 16 : 14.5 }}>
+              {inline(g.lines[0], `${bi}-h`)}
+            </Typography>
+          );
+        }
+        if (g.kind === 'ul') {
           return (
             <Box component="ul" key={bi} sx={{ my: 0.5, pl: 3 }}>
-              {lines.map((l, li) => (
-                <li key={li}>{inline(l.replace(/^\s*([-*•]|\d+\.)\s/, ''), `${bi}-${li}`)}</li>
+              {g.lines.map((l, li) => (
+                <li key={li}>{inline(l, `${bi}-${li}`)}</li>
               ))}
             </Box>
           );
         }
         return (
           <Typography key={bi} component="div" variant="body2" sx={{ mb: 1, lineHeight: 1.65 }}>
-            {lines.map((l, li) => (
+            {g.lines.map((l, li) => (
               <Fragment key={li}>
                 {li > 0 && <br />}
                 {inline(l, `${bi}-${li}`)}
