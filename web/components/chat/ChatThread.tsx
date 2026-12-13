@@ -18,7 +18,7 @@ import {
   Typography,
 } from '@mui/material';
 import { useEffect, useRef, useState } from 'react';
-import { HORUS } from '@/components/theme';
+import { HORUS, SERIF } from '@/components/theme';
 import Answer from './Answer';
 import { useChat, type Mode, type Turn } from './ChatContext';
 
@@ -89,7 +89,7 @@ function Welcome({ compact }: { compact: boolean }) {
       <Box sx={{ display: 'flex', justifyContent: 'center', mb: 1.5 }}>
         <BotAvatar size={compact ? 44 : 56} />
       </Box>
-      <Typography sx={{ fontSize: compact ? 18 : 22, fontWeight: 700, color: HORUS.navy }}>
+      <Typography sx={{ fontFamily: SERIF, fontSize: compact ? 20 : 24, fontWeight: 700, color: HORUS.navy }}>
         Hola, soy el asistente de HORUS
       </Typography>
       <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 520, mx: 'auto', mt: 0.5, mb: 2.5 }}>

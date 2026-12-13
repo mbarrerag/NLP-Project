@@ -11,6 +11,8 @@ export const HORUS = {
   black: '#1A1A1A',
 };
 
+export const SERIF = 'var(--font-ancizar-serif), "Ancizar Serif", Georgia, serif';
+
 export const theme = createTheme({
   palette: {
     primary: { main: HORUS.green, contrastText: '#fff' },
@@ -19,7 +21,12 @@ export const theme = createTheme({
     text: { primary: HORUS.ink },
   },
   typography: {
-    fontFamily: '"Ancizar sans", "Ancizar Sans", Tahoma, Geneva, sans-serif',
+    fontFamily: 'var(--font-ancizar-sans), "Ancizar Sans", Tahoma, Geneva, sans-serif',
+    h1: { fontFamily: SERIF },
+    h2: { fontFamily: SERIF },
+    h3: { fontFamily: SERIF },
+    h4: { fontFamily: SERIF },
+    h5: { fontFamily: SERIF },
     h6: { fontWeight: 700, fontSize: '0.95rem' },
   },
   shape: { borderRadius: 8 },
