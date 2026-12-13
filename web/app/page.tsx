@@ -17,6 +17,7 @@ import {
   Typography,
 } from '@mui/material';
 import { useEffect, useState } from 'react';
+import AskBar from '@/components/chat/AskBar';
 import Shell, { useStats, type Stats } from '@/components/Shell';
 import { HORUS, typeLabel } from '@/components/theme';
 
@@ -185,7 +186,8 @@ export default function ProductosPage() {
   const stats = useStats();
   const [query, setQuery] = useState('');
   return (
-    <Shell active="productos" onSearch={setQuery} searchPlaceholder="Buscar productos por título o tema">
+    <Shell active="productos" onSearch={setQuery} searchPlaceholder="Buscar por palabra clave (títulos en inglés)">
+      <AskBar />
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 2, mb: 2 }}>
         <Paper sx={{ p: 2.5 }}>
           <CardTitle>Cantidad de productos por tipo</CardTitle>
