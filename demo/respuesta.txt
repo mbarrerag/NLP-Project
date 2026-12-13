@@ -1,0 +1,119 @@
+RESPUESTA
+Explorar conexiones · KAG
+Basándose en la evidencia de la Facultad de Ingeniería (sede Bogotá), los trabajos que utilizan algoritmos genéticos y sus conexiones son los siguientes:
+Pulido Romero y Parra Arango (2024) 
+1
+: Desarrollan una herramienta computacional basada en algoritmos genéticos para optimizar el diseño de edificios de acero con pórticos arriostrados excéntricamente.
+Chicaiza Becerra y Cárdenas Benavides (2024) 
+2
+: Aplican algoritmos genéticos para optimizar el diseño instruccional en la capacitación de empleados, logrando reducir costos y superar el diseño de expertos.
+Figueroa García et al. (2023) 
+4
+: Proponen un algoritmo genético para la imputación multivariada de datos faltantes que minimiza una función multi-objetivo basada en la distancia de Minkowski.
+Días Guerra y Jaramillo Álvarez (2024) 
+5
+: Crean una metodología (AGMOSIPD) que integra un sistema de inferencia difusa dentro de un algoritmo genético multiobjetivo para incorporar las preferencias del tomador de decisiones.
+Cabarcas Jaramillo y Merino (2025) 
+6
+: Presentan un marco de diseño algorítmico mediante la optimización de circuitos lógicos con algoritmos genéticos para obtener un jugador óptimo de triqui (*tic-tac-toe*).
+*(Nota: El trabajo 
+3
+ de Osorio Londoño y Castaño Londoño sobre computación científica y arquitecturas heterogéneas usa optimización pero no menciona algoritmos genéticos).*
+### Conexiones del grafo
+Los trabajos comparten una fuerte similitud semántica debido al uso central de técnicas de optimización y algoritmos genéticos aplicados a diversos dominios:
+* El trabajo de diseño instruccional 
+2
+ presenta alta similitud semántica con los enfoques de optimización multiobjetivo y manejo de preferencias 
+4
+5
+, así como con el diseño algorítmico mediante circuitos 
+6
+ y estructuras metálicas 
+1
+.
+* Asimismo, la investigación sobre circuitos lógicos 
+6
+ se conecta semánticamente con la imputación de datos 
+4
+ y el diseño de edificaciones 
+1
+, al igual que el trabajo de preferencias en optimización multiobjetivo 
+5
+ con la imputación de datos 
+4
+.
+6 fuentes · 20.2 s
+
+FUENTES
+Fuentes · Explorar conexiones
+6
+1
+5
+2
+4
+3
+● semilla
+● paper
+● concepto (graphify)
+— similitud
+— coautoría
+1
+
+Optimization of the design of steel buildings with eccentricly arriostrated porticoes by using genetic algorithms
+
+2024 · Tesis Maestría · Universidad Nacional de Colombia
+Pulido Romero Daniel Camilo; Parra Arango Ricardo León
+coseno 0.55
+puntaje 0.99
+semilla
+Optimization of the design of buildings in steel with póticos arriostrated excentric by the use of genetic algorithms. This thesis work contains the detailed pr…
+2
+
+Optimizing instructional design using genetic algorithms
+
+2024 · Tesis Maestría · Universidad Nacional de Colombia
+Chicaiza Becerra Liliana Alejandra; Cardenas Benavides Erick Sebastian
+coseno 0.56
+puntaje 0.99
+semilla
+Employee training is crucial, but difficult in instructive design can reduce its effectiveness. These problems include a label of empirical evidence, depend on …
+3
+
+Optimization of algorithms for scientific computing on heterogeneous architectures
+
+2021 · Tesis Doctorado · Universidad Nacional de Colombia
+Osorio Londoño Gustavo Adolfo; Castaño Londoño; Luis Fernando
+coseno 0.55
+puntaje 0.99
+semilla
+A scheme widely used in scientific computing is known as stencil computation. It is the central kernel of linear algebra algorithms, partial differential equati…
+4
+
+A genetic algorithm for multivariate missing data imputation
+
+2023 · Artículo de revista · Information Sciences
+Juan Carlos Figueroa García; Roman Neruda; Hernández Pérez German Jairo
+coseno 0.52
+puntaje 0.93
+vía grafo
+Some data mining, AI and data processing tasks might have data loss whose estimation/imputation is an important problem to be solved. Genetic algorithms are eff…
+5
+
+Dynamic inclusion of decision-makers' preferences in a multi-objective genetic algorithm using an SID
+
+2024 · Tesis Maestría · Universidad Nacional de Colombia
+Diaz Guerra Jaime Andres; Jaramillo Alvarez Gloria Patricia
+coseno 0.52
+puntaje 0.91
+vía grafo
+This paper proposes a methodology that allows a decision maker to include the preferences that he experiences on a problem, using a system of Inference Diffuse …
+6
+
+A genetic algorithm framework for algorithmic design through logic circuit optimization
+
+2025 · Artículo de revista · Sema Journal
+Cabarcas Jaramillo Daniel; Merino Felipe
+coseno 0.50
+puntaje 0.87
+vía grafo
+This paper presents the design of a logic circuit, whose topology is defined through an optimization process carried out by a genetic algorithm with the aim of …
