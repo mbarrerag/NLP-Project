@@ -1,0 +1,582 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage{fontspec}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[margin=2cm,columnsep=0.8cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\captionsetup{font=small,labelfont=bf,labelsep=colon}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=3pt,label=\rule{0.5em}{0.5em}}
+\newcommand{\cod}[1]{\texttt{#1}}
+
+\definecolor{horusverde}{HTML}{91B23B}
+\definecolor{horusnavy}{HTML}{15223B}
+
+\begin{document}
+
+\twocolumn[{%
+\begin{flushright}
+\includegraphics[height=1.6cm]{figuras/logo-unal.png}
+\end{flushright}
+\vspace{-0.6cm}
+\begin{center}
+{\Large\bfseries Similitudes y conexiones entre artículos científicos\\[2pt]
+de la Universidad Nacional de Colombia\par}
+\vspace{0.6cm}
+Angel David Piñeros Sierra\\
+Miller Estiven Barrera González\\
+Juan David Rodríguez Gómez\\
+Fabio Esteban Murcia Martínez
+\end{center}
+\vspace{0.4cm}
+\small
+\noindent\begin{tabular}{@{\hspace{1.2cm}}r@{\hspace{0.6em}}p{0.79\textwidth}@{}}
+Abstract: &
+Este trabajo analiza 20.051 artículos en inglés de la bibliografía de HORUS (Universidad Nacional de
+Colombia, sede Bogotá) para encontrar artículos similares, agruparlos por tema sin etiquetas previas y
+responder preguntas sobre ellos. Tras limpiar, deduplicar y filtrar el corpus por idioma, se representan
+los artículos con TF-IDF y con Doc2Vec (PV-DBOW), se calculan los diez vecinos más similares de cada uno,
+explicados por los términos que comparten, y se agrupan con K-Means (100 corridas por cada $K$ entre 2 y 10).
+TF-IDF se organiza en cinco grandes áreas y Doc2Vec en seis, con temas casi equivalentes y fronteras
+difusas (silueta baja); UMAP y t-SNE confirman que los clusters ocupan regiones propias. Sobre esta base
+se construye el \emph{asistente HORUS}: un chat que recupera artículos con embeddings multilingües BGE-M3
+y búsqueda híbrida (RAG) o, además, recorre un grafo de conocimiento de conceptos, coautoría y vecinos
+semánticos con PageRank personalizado (KAG), y redacta la respuesta con Gemini citando las fuentes.
+En una evaluación con RAGAS sobre 30 preguntas, KAG recupera más evidencia relevante (context recall
+0,74 frente a 0,67) y explica las conexiones entre artículos, a cambio de 1,19 veces más tokens y
+algo más de latencia; en preguntas factuales los dos modos empatan.\\[6pt]
+Keywords: &
+procesamiento de lenguaje natural, similitud de documentos, TF-IDF, Doc2Vec, K-Means, UMAP,
+grafo de conocimiento, RAG, KAG, RAGAS, bibliometría.
+\end{tabular}
+\vspace{0.8cm}
+}]
+
+\section{Introducción}
+
+Las universidades acumulan miles de publicaciones de áreas muy distintas, y encontrar trabajos
+relacionados entre sí suele depender de palabras clave o de clasificaciones hechas a mano. Este proyecto
+explora cómo hacerlo automáticamente a partir del texto: dado un artículo, ¿qué otros artículos se le
+parecen?, ¿en qué grandes temas se organiza la producción científica cuando nadie los define de
+antemano?, y ¿se puede preguntar en lenguaje natural por esa producción y obtener respuestas que citen
+los artículos y expliquen cómo se conectan?
+
+Los datos provienen de HORUS, el sistema de información de la producción académica de la Universidad
+Nacional de Colombia, sede Bogotá. El Excel de trabajo contiene 25.000 registros con título, resumen,
+revista, coautores, DOI, ISSN, citaciones, idioma, fecha, tipo de documento y fuente (Web of Science,
+Scopus, repositorio institucional, entre otras). Los títulos y resúmenes ya están en inglés, lo que
+permite procesar todo el corpus con las mismas herramientas.
+
+El trabajo se organiza en cinco etapas: preparación del corpus (sección~\ref{sec:corpus}), similitud entre
+artículos con TF-IDF y Doc2Vec (sección~\ref{sec:similitud}), agrupamiento con K-Means y contraste con
+MiniLM y TinyBERT (sección~\ref{sec:kmeans}), visualización con UMAP y t-SNE (sección~\ref{sec:viz}) y,
+por último, el asistente HORUS, que responde preguntas con recuperación aumentada (RAG) y con un grafo de
+conocimiento (KAG), junto con su evaluación (sección~\ref{sec:asistente}). Como no existen etiquetas de qué
+artículos son similares ni de a qué tema pertenecen, el análisis de las primeras etapas es descriptivo; el
+asistente sí se evalúa contra un conjunto de preguntas con respuesta de referencia.
+
+\section{Corpus y preprocesamiento}\label{sec:corpus}
+
+\subsection{Limpieza y deduplicación}
+
+Cada registro recibe un identificador estable (\cod{HORUS\_000001}, \ldots) y se normalizan sus campos:
+el resumen se limpia de etiquetas HTML y espacios, el DOI y el ISSN se llevan a un formato único, el idioma
+se codifica con ISO 639-1 y el tipo de documento y la fuente se mapean a categorías fijas. Los resúmenes
+vacíos se marcan como faltantes; nunca se inventa contenido. La deduplicación elimina primero 90 registros
+con el mismo título y resumen y después otros 653 que comparten DOI (620) o título normalizado y año (33),
+conservando en cada grupo el registro que tiene resumen. Quedan 24.257 registros.
+
+\subsection{Filtro de idioma}
+
+Se conservan solo los artículos con título y resumen en inglés. Se eliminan 4.068 registros sin resumen
+útil (vacío, marcadores como \emph{Not reported} o idéntico al título), 120 cuyo título quedó en español y
+18 cuyo texto no está en inglés según langid~\cite{lui2012langid}. El corpus final tiene 20.051 artículos
+(82,7\,\% de los registros deduplicados).
+
+\subsection{Tokenización y lematización}
+
+El texto de cada artículo es su título más su resumen. Antes de tokenizar se elimina la plantilla editorial
+que no aporta tema (avisos de copyright, encabezados como \emph{Methods:}, marcas del repositorio). El texto
+se procesa con spaCy (\cod{en\_core\_web\_sm})~\cite{honnibal2020spacy}: se tokeniza, se lematiza y se
+eliminan las stopwords generales y una lista de stopwords de dominio con vocabulario académico genérico
+(\emph{study, result, propose}\ldots). Cada artículo queda con una mediana de 105 tokens (rango
+intercuartílico 82--142), que son la entrada común de TF-IDF y de Doc2Vec.
+
+La figura~\ref{fig:corpus} resume el corpus: cubre los años 2021--2025, casi la mitad son artículos de
+revista y el resto son tesis de maestría, ponencias y capítulos de libro. El 80,5\,\% tiene revista,
+repartidos en 4.945 revistas distintas. La más frecuente, \emph{Universidad Nacional de Colombia}, es en
+realidad el repositorio institucional donde figuran las tesis.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figuras/perfil-corpus.png}
+\caption{Perfil del corpus de 20.051 artículos en inglés: año de publicación, tipo de documento y revistas
+más frecuentes (en gris, el repositorio de tesis).}
+\label{fig:corpus}
+\end{figure}
+
+\section{Similitud entre artículos}\label{sec:similitud}
+
+Cada artículo se representa como un vector y la similitud entre dos artículos es el coseno de sus
+vectores. Para cada artículo se guardan sus $K_v = 10$ vecinos más similares, calculados por bloques de
+filas para no construir la matriz completa de $N \times N$ similitudes.
+
+\subsection{TF-IDF}
+
+TF-IDF~\cite{salton1988tfidf} da a cada término un peso alto cuando es frecuente en el artículo y raro en
+el resto del corpus. Se usan unigramas, \cod{min\_df}\,=\,3, \cod{max\_df}\,=\,0,8 y frecuencia sublineal
+($1+\log \mathrm{tf}$), con filas normalizadas L2. La matriz tiene 25.071 términos y una densidad de
+0,28\,\%. Para que cada conexión sea explicable, junto a cada par se guardan los cinco términos que más
+aportan al coseno (el producto elemento a elemento de los dos vectores). La figura~\ref{fig:vecindad}
+muestra la vecindad de un artículo sobre captura de carbono, cuyos vecinos comparten \emph{solvent,
+eutectic, absorption} o \emph{capture}: esa es la estructura de arista (peso y explicación) que después se
+lleva al grafo de conocimiento del asistente.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{figuras/vecindad-tfidf.png}
+\caption{Vecindad de un artículo con TF-IDF. La longitud de cada línea es la distancia coseno
+($1-$similitud) y el grosor también codifica la similitud; bajo cada título aparecen los términos
+compartidos.}
+\label{fig:vecindad}
+\end{figure}
+
+Las similitudes son bajas en valor absoluto (mediana del vecino más cercano $\approx 0{,}31$) porque el
+corpus es muy variado y dos resúmenes largos comparten pocas palabras. Las similitudes altas sirven para
+otra cosa: los 290 pares con similitud $\geq 0{,}9$ son casi duplicados que la limpieza no capta (90 con el
+mismo título y otro año o DOI, 200 con resumen casi idéntico). Las conexiones tampoco son simétricas: un
+artículo llega a ser vecino de 84 otros y el 1,1\,\% no es vecino de ninguno.
+
+\paragraph{Sensibilidad a los parámetros.} Sin etiquetas no se puede medir qué configuración da mejores
+vecinos, así que se mide cuánto cambian (cuadro~\ref{tab:sensibilidad}). \cod{min\_df} apenas los altera
+(92--94\,\% de vecinos en común). Los bigramas multiplican el vocabulario por seis y solo comparten el
+61\,\% de los vecinos, pero el vecino más cercano con unigramas aparece en el top-10 con bigramas en el
+94,6\,\% de los casos: reordenan más que traer vecinos distintos. Por simplicidad se eligen unigramas con
+\cod{min\_df}\,=\,3.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Sensibilidad de TF-IDF: vecinos en común con la configuración elegida (unigramas,
+\cod{min\_df}\,=\,3).}
+\label{tab:sensibilidad}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccrrr}
+\toprule
+n-gramas & \cod{min\_df} & Vocab. & Vecinos com. & Sim. top 1 \\
+\midrule
+(1, 1) & 2 & 36.086 & 93,7\,\% & 0,355 \\
+(1, 1) & 3 & 25.071 & 100,0\,\% & 0,361 \\
+(1, 1) & 5 & 16.936 & 92,1\,\% & 0,366 \\
+(1, 2) & 2 & 296.501 & 49,2\,\% & 0,263 \\
+(1, 2) & 3 & 144.010 & 60,7\,\% & 0,279 \\
+(1, 2) & 5 & 64.989 & 67,1\,\% & 0,304 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Doc2Vec}
+
+TF-IDF solo compara vocabulario: \emph{car} y \emph{automobile} son términos distintos.
+Doc2Vec~\cite{le2014doc2vec} aprende un vector denso por documento. Se usa PV-DBOW con
+\cod{dbow\_words}\,=\,1, que entrena a la vez vectores de palabra tipo skip-gram~\cite{mikolov2013word2vec},
+una combinación que funciona bien en textos cortos~\cite{lau2016doc2vec}. Se entrena con
+gensim~\cite{rehurek2010gensim} sobre los mismos tokens que TF-IDF (100 dimensiones, ventana de 5,
+\cod{min\_count}\,=\,3, 40 épocas, muestreo negativo de 5), en unos 85\,s. Los vectores de palabra
+capturan relaciones del dominio: \emph{crop} queda junto a \emph{cultivation} y \emph{pest};
+\emph{concrete} junto a \emph{shotcrete} y \emph{mortar}.
+
+Las similitudes de Doc2Vec están en otra escala (mediana del vecino más cercano de 0,66), pero los vecinos
+suelen compartir vocabulario: solo el 1,4\,\% de los pares no comparte ningún término TF-IDF. Los vecinos
+son coherentes cuando el tema es específico; cuando es amplio, Doc2Vec agrupa por tema general o por tipo
+de texto, y algunos artículos concentran muchas conexiones (efecto \emph{hub} de los vectores
+densos~\cite{radovanovic2010hubs}).
+
+\section{Agrupamiento con K-Means}\label{sec:kmeans}
+
+\subsection{Protocolo}
+
+Se agrupan los artículos con K-Means~\cite{arthur2007kmeanspp} sobre las dos representaciones, con el
+mismo protocolo y código. Los vectores de Doc2Vec (100 dimensiones, normalizados) se usan directamente. La
+matriz de TF-IDF se reduce con SVD truncada (LSA~\cite{deerwester1990lsa}) a 100 dimensiones y se vuelve a
+normalizar; la reducción conserva el 11,6\,\% de la varianza, pero con $K=5$ la partición coincide con la de
+la matriz completa en el 95\,\% de los artículos. Con filas de norma 1, la distancia euclídea equivale al
+coseno: $\lVert a-b \rVert^2 = 2\,(1-\cos(a,b))$.
+
+Para cada $K$ entre 2 y 10 se ejecutan 100 corridas con inicialización k-means++ y semilla
+$s_0 + 10{.}000\,K + r$. En cada corrida se calculan la suma de cuadrados intra-cluster (SSW) y entre
+clusters (SSB), la silueta~\cite{rousseeuw1987silhouette} sobre una muestra fija de 5.000 artículos, el
+índice de Davies-Bouldin~\cite{davies1979} y la estabilidad entre corridas, como el ARI~\cite{hubert1985ari}
+entre particiones de semillas consecutivas. Con el $K$ elegido se ajusta un modelo de referencia con 50
+inicializaciones. Todo se implementó con scikit-learn~\cite{pedregosa2011sklearn}; las 900 corridas de
+cada representación tardan unos cinco minutos.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{figuras/kmeans-tfidf.png}\hfill
+\includegraphics[width=0.49\textwidth]{figuras/kmeans-d2v.png}
+\caption{Métricas de K-Means para TF-IDF (izquierda) y Doc2Vec (derecha): media $\pm$ desviación de 100
+corridas por $K$ de SSW, SSB, silueta, Davies-Bouldin y estabilidad entre corridas (ARI).}
+\label{fig:kmeans}
+\end{figure*}
+
+\subsection{Selección de \texorpdfstring{$K$}{K}}
+
+En las dos representaciones la SSW baja de forma suave, sin un codo marcado, y la silueta es muy baja en
+todo el rango (0,038--0,053 en TF-IDF y 0,029--0,032 en Doc2Vec; figura~\ref{fig:kmeans}): los temas
+forman un continuo con fronteras difusas, algo habitual en texto. Por eso $K$ se elige combinando las
+métricas con la estabilidad y la interpretabilidad.
+
+\paragraph{TF-IDF: $K=5$.} Es el más estable entre $K=3$ y 10 (ARI medio 0,80, frente a 0,75 con $K=4$ y
+$K=6$) y donde Davies-Bouldin y la silueta mejoran más. Con $K=4$ química y biodiversidad se juntan; con
+$K=6$ el cluster social se divide en educación y temas sociopolíticos, una partición interpretable pero
+menos estable.
+
+\paragraph{Doc2Vec: $K=6$.} Es el mejor candidato al promediar los rangos de silueta y Davies-Bouldin (sin
+$K=2$) y el más estable entre $K=3$ y 10 (ARI medio 0,93). Con $K=5$ salen las mismas áreas que en TF-IDF;
+con $K=6$ el área social se separa en gestión y economía y en ciencias sociales e historia.
+
+En los dos casos el modelo de referencia llega a la misma solución que la mejor de las 100 corridas (ARI
+0,997 y 0,998) y mejora su promedio (cuadro~\ref{tab:referencia}).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Modelo de referencia (50 inicializaciones) frente al promedio de las 100 corridas del mismo $K$.}
+\label{tab:referencia}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{TF-IDF ($K=5$)} & \multicolumn{2}{c}{Doc2Vec ($K=6$)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Métrica & Ref. & Prom. & Ref. & Prom. \\
+\midrule
+SSW & 15.165 & 15.200 & 14.076 & 14.080 \\
+SSB & 1.793 & 1.759 & 1.451 & 1.447 \\
+Silueta (muestra) & 0,0511 & 0,0484 & 0,0318 & 0,0317 \\
+Silueta (todos) & 0,0506 & --- & 0,0314 & --- \\
+Davies-Bouldin & 3,94 & 4,06 & 4,55 & 4,55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Caracterización: la clasificación}
+
+Cada cluster se describe con sus términos distintivos (la diferencia entre el peso TF-IDF medio dentro y
+fuera del cluster, calculada con la matriz TF-IDF original también para Doc2Vec), su composición por tipo
+de documento y revista y los artículos más cercanos a su centroide. Con esa información se nombra cada
+cluster; esos nombres son la clasificación de los artículos (figura~\ref{fig:clasificacion}). La
+figura~\ref{fig:nube} muestra los términos distintivos de TF-IDF como nubes de palabras: el tamaño es la
+diferencia de peso, no la frecuencia, así que resaltan los términos que separan a un cluster del resto.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figuras/nube-tfidf.png}
+\caption{Términos más distintivos de cada cluster de TF-IDF ($K=5$): los 45 términos de mayor diferencia de
+peso TF-IDF medio dentro y fuera del cluster. Cada título da el nombre del cluster, el porcentaje de
+artículos y la fracción que viene del repositorio de tesis. Los clusters de Doc2Vec ($K=6$) tienen términos
+casi iguales, salvo la división del área social descrita en el texto.}
+\label{fig:nube}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{figuras/clasificacion.png}
+\caption{Clasificación de los artículos con K-Means sobre TF-IDF y Doc2Vec. Cada tema tiene el mismo color
+en las dos representaciones.}
+\label{fig:clasificacion}
+\end{figure*}
+
+Las dos representaciones llegan a temas casi equivalentes: salud, química y materiales, modelado y
+biodiversidad aparecen en ambas con términos muy parecidos. La diferencia está en el área social, el
+cluster más grande y heterogéneo de TF-IDF (32\,\%), que Doc2Vec separa en gestión y economía
+(\emph{management, sector, company}) y en ciencias sociales, historia y cultura (\emph{political, territory,
+century}). Doc2Vec reparte además los artículos de forma más pareja (15--19\,\% por cluster).
+
+La composición también distingue a los clusters (figura~\ref{fig:composicion}). Las ciencias básicas y la
+salud se publican sobre todo como artículos de revista (50--62\,\%), mientras que las áreas sociales y de
+gestión dependen mucho más de tesis y capítulos de libro: cerca del 30\,\% viene del repositorio
+institucional. El año de publicación no distingue a ningún cluster.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{figuras/composicion-tfidf.png}\hfill
+\includegraphics[width=0.49\textwidth]{figuras/composicion-d2v.png}
+\caption{Composición de los clusters por tipo de documento y año de publicación, para TF-IDF (izquierda) y
+Doc2Vec (derecha).}
+\label{fig:composicion}
+\end{figure*}
+
+\subsection{Contraste con MiniLM y TinyBERT}
+
+Como contraste se agrupa una muestra aleatoria de 128 artículos con modelos preentrenados.
+MiniLM~\cite{wang2020minilm} (\cod{all-MiniLM-L6-v2}~\cite{reimers2019sbert}) convierte cada resumen en un
+vector de 384 dimensiones; para cada artículo se toman los 12 candidatos de mayor coseno y
+TinyBERT~\cite{jiao2020tinybert} (\cod{ms-marco-TinyBERT-L2-v2}), un reranker que lee cada par completo,
+los reordena. Con los 5 mejores vecinos de cada orden se arman dos grafos (peso $1/r$, con $r$ la posición)
+y se agrupan con Louvain~\cite{blondel2008louvain}.
+
+Louvain encuentra 8 comunidades con el coseno y 7 con TinyBERT, con un ARI de 0,48 entre ambas: el
+reranking cambia buena parte de la agrupación. Los temas centrales se conservan (ciencias sociales y TIC,
+clínica, datos y redes, agroecología; el 88\,\% de la comunidad clínica y el 96\,\% de la social coinciden),
+y las diferencias están en las comunidades pequeñas: TinyBERT junta biología molecular y modelado numérico
+y aísla 4 artículos sobre minería y extractivismo. Con solo 128 artículos los términos raros dominan las
+comunidades pequeñas, así que los resultados son indicativos y no comparables con los de K-Means.
+
+\section{Visualización con UMAP y t-SNE}\label{sec:viz}
+
+Para ver la clasificación en el espacio de cada representación, los vectores se proyectan a dos dimensiones
+con UMAP~\cite{mcinnes2018umap} (15 vecinos, \cod{min\_dist}\,=\,0,1, coseno) y con
+t-SNE~\cite{vandermaaten2008tsne} (perplejidad 30, inicialización PCA), y cada artículo se pinta con el
+color de su cluster (figura~\ref{fig:umap}). En los dos métodos lo fiable son los grupos locales; el tamaño
+de cada grupo y la distancia entre grupos lejanos no tienen un significado preciso.
+
+Con TF-IDF, ciencias sociales queda abajo, salud a la izquierda, modelado a la derecha y química y
+biodiversidad arriba, una junto a la otra. Con Doc2Vec, gestión y economía hace de puente entre ciencias
+sociales y modelado. Las fronteras son difusas, lo que coincide con la silueta baja, y las islas pequeñas
+son grupos de vocabulario muy específico. t-SNE muestra las mismas regiones y la misma vecindad entre ellas,
+con otra disposición. Que dos proyecciones distintas coincidan, para dos representaciones construidas de
+forma distinta, indica que los clusters son estructura de los datos y no un efecto de la proyección.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figuras/umap.png}
+\caption{Artículos proyectados con UMAP para TF-IDF (izquierda) y Doc2Vec (derecha), coloreados por cluster.
+La proyección t-SNE muestra las mismas regiones y no se incluye.}
+\label{fig:umap}
+\end{figure*}
+
+\section{Asistente HORUS: preguntas con RAG y KAG}\label{sec:asistente}
+
+Las secciones anteriores responden qué artículos se parecen y en qué temas se agrupan. El asistente HORUS
+lleva esas ideas a una herramienta de consulta: una persona pregunta en español o en inglés y recibe una
+respuesta redactada por un modelo de lenguaje que cita los artículos en los que se apoya. Se comparan dos
+modos. En RAG (\emph{retrieval-augmented generation}~\cite{lewis2020rag}) el modelo responde con los
+artículos más parecidos a la pregunta. En KAG (\emph{knowledge-augmented generation}~\cite{liang2024kag})
+la recuperación se extiende por un grafo de conocimiento, en la línea de GraphRAG~\cite{edge2024graphrag} y
+HippoRAG~\cite{gutierrez2024hipporag}, para traer artículos conectados que la búsqueda por similitud no
+encuentra y explicar cómo se relacionan. La figura~\ref{fig:arquitectura} resume la arquitectura.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  caja/.style={draw=horusnavy, rounded corners=3pt, align=center, inner sep=4pt, minimum height=1.05cm, fill=white},
+  rag/.style={caja, fill=horusverde!18},
+  kag/.style={caja, fill=orange!15},
+  flecha/.style={-{Stealth[length=2.2mm]}, thick, horusnavy},
+  node distance=0.45cm and 0.45cm]
+% fuera de línea
+\node[caja, text width=2.3cm] (corpus) {Corpus\\20.051 artículos};
+\node[caja, text width=2.7cm, right=of corpus] (emb) {Embeddings\\BGE-M3 (1.024 d)};
+\node[caja, text width=4.3cm, right=of emb] (grafo) {Grafo de conocimiento\\conceptos (graphify) + kNN\\+ coautoría};
+\node[caja, text width=3.6cm, right=of grafo] (db) {Postgres + pgvector\\(Supabase): vectores,\\texto completo y grafo};
+\draw[flecha] (corpus) -- (emb);
+\draw[flecha] (emb) -- (grafo);
+\draw[flecha] (grafo) -- (db);
+% en línea
+\node[caja, text width=2.3cm, below=1.3cm of corpus] (preg) {Pregunta\\(ES o EN)};
+\node[caja, text width=2.7cm, right=of preg] (qemb) {Vector de la pregunta\\BGE-M3};
+\node[rag, text width=4.3cm, right=of qemb] (hib) {Búsqueda híbrida\\coseno + texto completo (RRF)};
+\node[rag, text width=4.2cm, above right=0.08cm and 0.6cm of hib.east, anchor=south west] (ragsel) {RAG: 6 artículos};
+\node[kag, text width=4.2cm, below right=0.08cm and 0.6cm of hib.east, anchor=north west] (kagsel) {KAG: 5 semillas, 2 saltos\\y PageRank personalizado\\$\to$ 3 + 3 artículos};
+\node[caja, text width=4.2cm, below=0.6cm of kagsel] (llm) {Gemini redacta y cita [$n$]};
+\node[caja, text width=4.3cm, left=0.6cm of llm] (resp) {Respuesta + fuentes\\(+ subgrafo en KAG)};
+\draw[flecha] (preg) -- (qemb);
+\draw[flecha] (qemb) -- (hib);
+\draw[flecha] (hib.east) -- (ragsel.west);
+\draw[flecha] (hib.east) -- (kagsel.west);
+\draw[flecha] (ragsel.east) -- ++(0.35,0) |- (llm.east);
+\draw[flecha] (kagsel) -- (llm);
+\draw[flecha] (llm) -- (resp);
+\draw[flecha, dashed, gray] (db.south) -- ++(0,-0.5) -| (hib.north);
+\begin{scope}[on background layer]
+\node[fit=(corpus)(db), fill=horusnavy!5, rounded corners=5pt, inner sep=6pt, label={[font=\footnotesize\itshape, anchor=south west]north west:Fuera de línea (una vez)}] {};
+\end{scope}
+\end{tikzpicture}
+\caption{Arquitectura del asistente HORUS. Fuera de línea se embeben los artículos, se arma el grafo y se
+carga todo en Postgres. En línea, la pregunta se embebe con el mismo modelo, se recuperan los artículos
+(RAG) o se expande la búsqueda por el grafo (KAG), y Gemini responde citando las fuentes.}
+\label{fig:arquitectura}
+\end{figure*}
+
+\subsection{Representación y grafo de conocimiento}
+
+Para el asistente se reemplazan TF-IDF y Doc2Vec por BGE-M3~\cite{chen2024bgem3}, un modelo abierto de
+embeddings multilingüe (1.024 dimensiones): la pregunta puede llegar en español aunque los resúmenes estén
+en inglés, y ni TF-IDF ni Doc2Vec relacionan palabras de idiomas distintos. Los 20.051 artículos se
+embeben una vez con GPU, y la pregunta se embebe en línea con el mismo modelo.
+
+El grafo tiene tres capas de aristas, cada una con su tipo de relación:
+\begin{itemize}
+\item \textbf{Conceptos.} La herramienta graphify usa un modelo de lenguaje para extraer de cada resumen
+conceptos y relaciones (por ejemplo, un método o un material) y une artículos y conceptos. Por sí sola deja
+conectado solo al 61\,\% de los artículos.
+\item \textbf{Similitud.} Los 8 vecinos más cercanos de cada artículo por coseno de BGE-M3, la misma idea de
+la sección~\ref{sec:similitud} con otra representación.
+\item \textbf{Coautoría.} Para cada artículo, los 5 artículos con más coautores en común, pesando menos a
+los autores muy prolíficos para no unir todo con todo.
+\end{itemize}
+El grafo resultante tiene 25.360 nodos (artículos, conceptos y grupos) y 205.297 aristas, y ningún artículo
+queda aislado. Se guarda con los vectores y el índice de texto completo en Postgres con pgvector, en el plan
+gratuito de Supabase.
+
+\subsection{Recuperación y respuesta}
+
+\paragraph{RAG.} La búsqueda es híbrida: combina el coseno de BGE-M3 con la búsqueda de texto completo en
+inglés de Postgres mediante \emph{reciprocal rank fusion}~\cite{cormack2009rrf}. Los 6 primeros artículos,
+con título, metadatos y resumen (hasta 1.200 caracteres), se numeran y se entregan a Gemini
+(\cod{gemini-3.5-flash-lite}, vía Google AI Studio), con la instrucción de responder solo con esa evidencia,
+citar con [$n$] y decir cuándo no hay información suficiente. El servidor descarta las citas a números que
+no existen.
+
+\paragraph{KAG.} Los 5 mejores resultados de la búsqueda híbrida son semillas. Desde ellas se expande el
+grafo dos saltos y se calcula un PageRank personalizado~\cite{haveliwala2002ppr} (amortiguación 0,85)
+con reinicio en las semillas, como en HippoRAG. Cada candidato recibe el puntaje
+$0{,}5\,\mathrm{pct}(\cos) + 0{,}5\,\mathrm{pct}(\mathrm{PPR})$, con pct el percentil dentro de los
+candidatos, y se eligen 3 semillas y 3 artículos que llegan por el grafo. Gemini recibe además las
+conexiones entre ellos (relación y capa) y debe explicar cómo se relacionan.
+
+\subsection{Interfaz y despliegue}
+
+El asistente es una aplicación web en Next.js que imita la vista \emph{Productos} del sitio público de
+HORUS y agrega una pestaña con el chat (figura~\ref{fig:asistente}). La respuesta llega por
+\emph{streaming}, con las fuentes a un lado: cada una muestra su coseno, su puntaje y si es una semilla o
+llegó por el grafo, y en KAG se dibuja el subgrafo recorrido. La aplicación está desplegada en Vercel
+(\url{https://horus-asistente.vercel.app}); todo el sistema usa planes gratuitos.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figuras/asistente-kag.png}
+\caption{Respuesta del asistente en modo KAG a una pregunta sobre algoritmos genéticos. A la derecha, las
+fuentes con su coseno y su puntaje: las semillas de la búsqueda y los artículos que llegan por el grafo.}
+\label{fig:asistente}
+\end{figure}
+
+\subsection{Evaluación con RAGAS}
+
+\paragraph{Dataset.} Se construyeron 30 preguntas, la mitad en español y la mitad en inglés, cada una con
+una respuesta de referencia redactada desde los resúmenes y los artículos que la sustentan. Los artículos se
+eligieron de forma reproducible (semilla fija) y las preguntas fueron revisadas por el equipo. Hay cinco
+tipos: 12 \emph{factuales} sobre un artículo, 6 \emph{multisalto por concepto} (2--3 artículos unidos por un
+concepto del grafo), 4 \emph{multisalto por coautoría} (2 artículos con un autor en común, de años
+distintos), 2 de \emph{panorama} sobre un tema y 6 \emph{sin respuesta}, sobre temas que no aparecen en el
+corpus (\emph{tokamak}, el Tour de Francia, Shakespeare\ldots). Las preguntas multisalto salen de aristas
+del mismo grafo que usa KAG, así que lo favorecen por construcción; por eso los resultados se separan por
+tipo.
+
+\paragraph{Métricas.} Cada pregunta se envía en los dos modos (60 respuestas) y los contextos se
+reconstruyen tal como los vio el modelo, incluyendo las conexiones del grafo en KAG. Con
+RAGAS~\cite{es2024ragas}, con Gemini como juez y BGE-M3 para los embeddings, se miden
+\emph{faithfulness} (¿lo que afirma la respuesta está en los contextos?), \emph{answer relevancy},
+\emph{context precision} y \emph{context recall} (¿los contextos cubren la respuesta de referencia?) sobre
+las 24 preguntas con respuesta, y la abstención sobre las 30. Se registran además la latencia y los tokens
+del modelo. Las diferencias KAG$-$RAG se dan con intervalos de confianza del 95\,\% por bootstrap pareado y
+la prueba de Wilcoxon~\cite{wilcoxon1945}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{RAGAS sobre las 24 preguntas con respuesta: media por modo y diferencia KAG$-$RAG con su
+intervalo de confianza del 95\,\% (bootstrap pareado).}
+\label{tab:ragas}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrc}
+\toprule
+Métrica & RAG & KAG & $\Delta$ & IC 95\,\% \\
+\midrule
+Faithfulness & 0,89 & 0,94 & $+$0,05 & [$-$0,02; 0,16] \\
+Answer relevancy & 0,84 & 0,82 & $-$0,02 & [$-$0,07; 0,02] \\
+Context precision & 0,59 & 0,62 & $+$0,02 & [$-$0,03; 0,09] \\
+Context recall & 0,67 & 0,74 & $+$0,07 & [0,01; 0,14] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Context recall y faithfulness por tipo de pregunta (RAG / KAG).}
+\label{tab:tipos}
+\begin{tabular}{lcrr}
+\toprule
+Tipo & $n$ & Context recall & Faithfulness \\
+\midrule
+Factual & 12 & 1,00 / 1,00 & 0,97 / 0,96 \\
+Concepto & 6 & 0,36 / 0,50 & 0,90 / 0,91 \\
+Coautoría & 4 & 0,38 / 0,46 & 0,65 / 0,96 \\
+Panorama & 2 & 0,25 / 0,50 & 0,83 / 0,88 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Costo por pregunta: tokens del modelo de lenguaje (media, $n=30$) y latencia en segundos
+(mediana y percentil 90).}
+\label{tab:costo}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Tokens} & \multicolumn{2}{c}{Latencia total} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Modo & Entrada & Total & Mediana & p90 \\
+\midrule
+RAG & 1.988 & 2.219 & 5,4 & 11,8 \\
+KAG & 2.306 & 2.636 & 6,7 & 11,3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Resultados.} KAG recupera más evidencia relevante: su context recall es 0,74 frente a 0,67, la
+única métrica de calidad cuyo intervalo no incluye el cero (cuadro~\ref{tab:ragas}). La ganancia viene de
+las preguntas que piden conectar varios artículos (cuadro~\ref{tab:tipos}): en multisalto por concepto
+pasa de 0,36 a 0,50 y en panorama de 0,25 a 0,50. En coautoría KAG además alucina menos (faithfulness de
+0,65 a 0,96), porque recibe la relación de coautoría como evidencia en lugar de suponerla, aunque con solo
+4 preguntas es una tendencia. En las factuales los dos modos empatan: la búsqueda híbrida ya encuentra el
+artículo y el grafo no aporta. La answer relevancy y la faithfulness global son casi iguales. Los dos modos
+se abstienen bien en las 6 preguntas sin respuesta y lo hacen sin necesidad en 3 de las 24 restantes.
+
+El precio de KAG es el costo (cuadro~\ref{tab:costo}): usa 416 tokens más por pregunta (1,19 veces los de
+RAG; IC 95\,\% [363; 472], $p<0{,}001$), por las conexiones que recibe y por respuestas más largas, y tarda
+más: la mediana de la recuperación sube de 3,9 a 4,6\,s y la del total de 5,4 a 6,7\,s. La context
+precision es baja en las preguntas multisalto y de panorama en ambos modos (0 en 16 de las 48 filas): la
+recuperación no trae todos los artículos de referencia, lo que deja margen de mejora a los dos.
+
+\section{Conclusiones}
+
+TF-IDF y Doc2Vec dan vecinos coherentes y explicables, y organizan la producción de la sede en cinco o
+seis grandes áreas (ciencias sociales, gestión, salud, química y materiales, modelado y biodiversidad) que
+coinciden entre representaciones y se ven como regiones propias en UMAP y t-SNE. La silueta baja muestra
+que son temas estables pero con fronteras difusas, y la composición por tipo de documento muestra que las
+áreas sociales viven sobre todo en tesis y las básicas en revistas.
+
+El asistente HORUS convierte esa estructura en una herramienta de consulta. RAG basta para preguntas
+puntuales sobre un artículo: responde igual de bien, más rápido y con menos tokens. KAG aporta cuando la
+pregunta exige relacionar artículos: recupera más evidencia relevante, alucina menos cuando la relación es
+de coautoría y, sobre todo, hace explícito por qué dos artículos están conectados (un concepto compartido,
+un autor en común o su cercanía semántica), algo que la búsqueda por similitud no puede explicar. La
+elección entre ambos es un compromiso entre latencia y costo por un lado y capacidad de hallar conexiones
+y explicabilidad por otro. La evaluación tiene límites claros: 30 preguntas, un solo juez automático y
+preguntas multisalto construidas desde el mismo grafo, así que sus diferencias por tipo son tendencias.
+
+\paragraph{Trabajo futuro.} (1) Un agente que decida en cada pregunta si basta con RAG o conviene
+recorrer el grafo, y que pueda encadenar varias búsquedas, para pagar el costo de KAG solo cuando aporta.
+(2) Usar las clases del agrupamiento como una capa más del grafo y como filtro o faceta de la búsqueda,
+para responder preguntas por área y unir los dos resultados del proyecto. (3) Ampliar la evaluación con
+más preguntas, juicio humano y preguntas multisalto que no salgan del grafo.
+
+\small
+\bibliographystyle{plain}
+\bibliography{referencias}
+
+\end{document}
