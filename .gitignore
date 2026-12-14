@@ -10,3 +10,6 @@ graphify/logs/
 # Salidas del pipeline del asistente (embeddings, nodos y aristas): se regeneran con pipeline/
 pipeline/out/
 __pycache__/
+
+# Evaluación RAGAS: secretos locales
+eval/.env
