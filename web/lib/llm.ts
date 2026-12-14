@@ -2,7 +2,10 @@
 
 export type ChatMessage = { role: 'user' | 'assistant'; content: string };
 
-export async function* streamAnswer(system: string, messages: ChatMessage[]): AsyncGenerator<string> {
+// Tokens que reporta Gemini (usageMetadata). Se llena al terminar el stream; sirve para comparar el gasto de RAG y KAG.
+export type TokenUsage = { prompt?: number; output?: number; thoughts?: number; total?: number };
+
+export async function* streamAnswer(system: string, messages: ChatMessage[], usage?: TokenUsage): AsyncGenerator<string> {
   if ((process.env.LLM_PROVIDER ?? 'gemini') === 'mock') {
     yield* mockAnswer(messages.at(-1)?.content ?? '');
     return;
@@ -43,6 +46,13 @@ export async function* streamAnswer(system: string, messages: ChatMessage[]): As
       if (!line.startsWith('data:')) continue;
       try {
         const json = JSON.parse(line.slice(5));
+        const u = json.usageMetadata;
+        if (u && usage) {
+          usage.prompt = u.promptTokenCount ?? usage.prompt;
+          usage.output = u.candidatesTokenCount ?? usage.output;
+          usage.thoughts = u.thoughtsTokenCount ?? usage.thoughts;
+          usage.total = u.totalTokenCount ?? usage.total;
+        }
         for (const part of json.candidates?.[0]?.content?.parts ?? []) {
           if (part.text && !part.thought) yield part.text;
         }

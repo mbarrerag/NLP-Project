@@ -1,5 +1,5 @@
 import { embedQuery } from '@/lib/embeddings';
-import { streamAnswer, type ChatMessage } from '@/lib/llm';
+import { streamAnswer, type ChatMessage, type TokenUsage } from '@/lib/llm';
 import { SYSTEM_KAG, SYSTEM_RAG, buildUserPrompt, describeConnections } from '@/lib/prompt';
 import { hybridSearch, kagExpand, papersByIds, type Filters } from '@/lib/retrieval';
 
@@ -57,10 +57,12 @@ export async function POST(req: Request) {
 
         const history = (body.history ?? []).slice(-6).map((m) => ({ role: m.role, content: m.content.slice(0, 2000) }));
         let full = '';
+        const usage: TokenUsage = {};
+        const userPrompt = buildUserPrompt(question, papers, connections);
         for await (const chunk of streamAnswer(mode === 'kag' ? SYSTEM_KAG : SYSTEM_RAG, [
           ...history,
-          { role: 'user', content: buildUserPrompt(question, papers, connections) },
-        ])) {
+          { role: 'user', content: userPrompt },
+        ], usage)) {
           full += chunk;
           send({ type: 'token', text: chunk });
         }
@@ -70,6 +72,8 @@ export async function POST(req: Request) {
           cited: cited.filter((n) => n >= 1 && n <= papers.length),
           invalid: cited.filter((n) => n < 1 || n > papers.length),
           total_ms: Date.now() - t0,
+          usage,
+          prompt_chars: userPrompt.length,
         });
       } catch (err) {
         send({ type: 'error', message: err instanceof Error ? err.message : String(err) });
