@@ -53,7 +53,7 @@ export default function AskBar() {
             onChange={(e) => setQ(e.target.value)}
             placeholder="Ej.: ¿qué se ha investigado sobre energía solar en Colombia?"
             sx={{ fontSize: 14, py: 0.8 }}
-            inputProps={{ 'aria-label': 'Pregunta para el asistente' }}
+            inputProps={{ 'aria-label': 'Pregunta para el asistente', maxLength: 800 }}
           />
           <IconButton type="submit" size="small" disabled={busy || !q.trim()} aria-label="Preguntar" sx={{ color: HORUS.green }}>
             <SendIcon fontSize="small" />

@@ -103,6 +103,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
             const ev = JSON.parse(line);
             if (ev.type === 'sources') update({ sources: ev.sources, connections: ev.connections, graph: ev.graph, status: 'escribiendo' });
             else if (ev.type === 'token') update((t) => ({ answer: t.answer + ev.text }));
+            else if (ev.type === 'replace') update({ answer: ev.text, sources: [], graph: undefined, connections: undefined });
             else if (ev.type === 'done') update({ status: 'listo', invalid: ev.invalid, ms: ev.total_ms });
             else if (ev.type === 'error') update({ status: 'error', error: ev.message });
           }

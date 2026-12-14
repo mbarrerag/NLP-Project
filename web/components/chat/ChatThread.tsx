@@ -315,7 +315,7 @@ export function Composer({ autoFocus = false, placeholder }: { autoFocus?: boole
           }
         }}
         sx={{ fontSize: 15, py: 0.6 }}
-        inputProps={{ 'aria-label': 'Pregunta para el asistente' }}
+        inputProps={{ 'aria-label': 'Pregunta para el asistente', maxLength: 800 }}
       />
       <IconButton
         type="submit"

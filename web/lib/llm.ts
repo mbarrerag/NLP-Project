@@ -1,5 +1,12 @@
 // LLM de Google AI Studio (Gemini) en streaming. LLM_PROVIDER=mock responde sin llamar a nadie (pruebas).
 
+// Gemini bloqueó la pregunta o la respuesta por sus filtros de seguridad.
+export class SafetyBlock extends Error {
+  constructor() {
+    super('safety');
+  }
+}
+
 export type ChatMessage = { role: 'user' | 'assistant'; content: string };
 
 // Tokens que reporta Gemini (usageMetadata). Se llena al terminar el stream; sirve para comparar el gasto de RAG y KAG.
@@ -25,6 +32,13 @@ export async function* streamAnswer(system: string, messages: ChatMessage[], usa
           parts: [{ text: m.content }],
         })),
         generationConfig: { temperature: 0.2, maxOutputTokens: 1024 },
+        // Filtros de seguridad de Gemini en nivel medio (guardrail adicional a las reglas del prompt).
+        safetySettings: [
+          'HARM_CATEGORY_HARASSMENT',
+          'HARM_CATEGORY_HATE_SPEECH',
+          'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+          'HARM_CATEGORY_DANGEROUS_CONTENT',
+        ].map((category) => ({ category, threshold: 'BLOCK_MEDIUM_AND_ABOVE' })),
       }),
     },
   );
@@ -53,10 +67,14 @@ export async function* streamAnswer(system: string, messages: ChatMessage[], usa
           usage.thoughts = u.thoughtsTokenCount ?? usage.thoughts;
           usage.total = u.totalTokenCount ?? usage.total;
         }
+        if (json.promptFeedback?.blockReason || ['SAFETY', 'PROHIBITED_CONTENT', 'BLOCKLIST', 'SPII'].includes(json.candidates?.[0]?.finishReason)) {
+          throw new SafetyBlock();
+        }
         for (const part of json.candidates?.[0]?.content?.parts ?? []) {
           if (part.text && !part.thought) yield part.text;
         }
-      } catch {
+      } catch (err) {
+        if (err instanceof SafetyBlock) throw err;
         // línea parcial o de control: se ignora
       }
     }
