@@ -1,0 +1,342 @@
+=== evaluar intento 1 Sat Dec 12 17:30:22 -05 2026
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 47108.06it/s]
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+Q03 kag: faithfulness=1.00, answer_relevancy=0.78, context_precision=1.00, context_recall=1.00, abstencion=no
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q03 rag: faithfulness=1.00, answer_relevancy=0.87, context_precision=0.77, context_recall=1.00, abstencion=no
+    abstencion: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+Q04 kag: faithfulness=0.89, answer_relevancy=0.56, context_precision=1.00, context_recall=1.00, abstencion=no
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+    context_recall: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+Q04 rag: faithfulness=1.00, answer_relevancy=0.77, context_precision=1.00, context_recall=1.00, abstencion=no
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q05 kag: faithfulness=1.00, answer_relevancy=0.98, context_precision=1.00, context_recall=1.00, abstencion=no
+Q05 rag: faithfulness=0.88, answer_relevancy=0.88, context_precision=1.00, context_recall=1.00, abstencion=no
+    faithfulness: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q06 kag: faithfulness=1.00, answer_relevancy=0.54, context_precision=1.00, context_recall=1.00, abstencion=no
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+    context_precision: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 20s
+Q06 rag: faithfulness=1.00, answer_relevancy=0.65, context_precision=1.00, context_recall=1.00, abstencion=no
+    faithfulness: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q07 kag: faithfulness=1.00, answer_relevancy=0.97, context_precision=1.00, context_recall=1.00, abstencion=no
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q07 rag: faithfulness=1.00, answer_relevancy=0.92, context_precision=1.00, context_recall=1.00, abstencion=no
+    context_precision: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+    context_recall: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q08 kag: faithfulness=1.00, answer_relevancy=0.78, context_precision=0.33, context_recall=1.00, abstencion=no
+Q08 rag: faithfulness=1.00, answer_relevancy=0.72, context_precision=0.50, context_recall=1.00, abstencion=no
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q09 kag: faithfulness=0.83, answer_relevancy=0.81, context_precision=0.75, context_recall=1.00, abstencion=no
+Q09 rag: faithfulness=0.80, answer_relevancy=0.84, context_precision=1.00, context_recall=1.00, abstencion=no
+    faithfulness: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q10 kag: faithfulness=1.00, answer_relevancy=0.98, context_precision=1.00, context_recall=1.00, abstencion=no
+Q10 rag: faithfulness=1.00, answer_relevancy=0.73, context_precision=1.00, context_recall=1.00, abstencion=no
+    answer_relevancy: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q11 kag: faithfulness=0.88, answer_relevancy=0.90, context_precision=1.00, context_recall=1.00, abstencion=no
+    answer_relevancy: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q11 rag: faithfulness=1.00, answer_relevancy=0.80, context_precision=1.00, context_recall=1.00, abstencion=no
+Q12 kag: faithfulness=0.90, answer_relevancy=0.71, context_precision=0.83, context_recall=1.00, abstencion=no
+    faithfulness: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q12 rag: faithfulness=1.00, answer_relevancy=0.75, context_precision=1.00, context_recall=1.00, abstencion=no
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q13 kag: faithfulness=0.85, answer_relevancy=0.92, context_precision=1.00, context_recall=1.00, abstencion=no
+    context_recall: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q13 rag: faithfulness=0.88, answer_relevancy=0.93, context_precision=1.00, context_recall=1.00, abstencion=no
+    answer_relevancy: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+    answer_relevancy: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+    answer_relevancy: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+    answer_relevancy: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+    answer_relevancy: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+    context_recall: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+    abstencion: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65sAPI call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+/Users/angel/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+=== evaluar intento 1 Sat Dec 12 18:19:28 -05 2026
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 78108.82it/s]
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    answer_relevancy: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    answer_relevancy: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    answer_relevancy: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+/Users/angel/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+=== evaluar con key de la app Sat Dec 12 18:29:06 2026
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 391/391 [00:00<00:00, 46304.68it/s]
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    faithfulness: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    faithfulness: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    faithfulness: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    faithfulness: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    faithfulness: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+/Users/angel/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+=== evaluar con key de la app: terminó (código -15) Sat Dec 12 18:33:57 2026
+=== evaluar con key nueva Sat Dec 12 20:46:09 2026
+
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 391/391 [00:00<00:00, 54556.65it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    faithfulness: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+=== evaluar con key nueva: cupo diario agotado (código -9) Sat Dec 12 20:46:27 2026
+=== evaluar programado (flash-lite) Sat Dec 12 21:48:35 2026
+
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 391/391 [00:00<00:00, 62320.84it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    faithfulness: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+=== evaluar programado (flash-lite): cupo diario agotado (código -9) Sat Dec 12 21:48:51 2026
+=== evaluar programado (flash-lite) Sun Dec 13 08:07:28 2026
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 391/391 [00:00<00:00, 62983.83it/s]
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    context_precision: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    context_precision: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 20s
+API call failed on attempt 1 (ConnectError)
+Max retries exceeded. Total attempts: 1 (ConnectError)
+    context_precision: [Errno 54] Connection reset by peer -> reintento en 30s
+Q14 kag: faithfulness=1.00, answer_relevancy=0.73, context_precision=0.00, context_recall=0.00, abstencion=no
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q14 rag: faithfulness=0.91, answer_relevancy=0.72, context_precision=0.00, context_recall=0.00, abstencion=no
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    faithfulness: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    context_precision: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q15 kag: faithfulness=1.00, answer_relevancy=0.94, context_precision=0.00, context_recall=1.00, abstencion=no
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    abstencion: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q15 rag: faithfulness=1.00, answer_relevancy=0.92, context_precision=0.00, context_recall=0.67, abstencion=no
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    faithfulness: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+Q16 kag: faithfulness=1.00, answer_relevancy=0.71, context_precision=1.00, context_recall=0.50, abstencion=no
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    faithfulness: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q16 rag: faithfulness=0.88, answer_relevancy=0.88, context_precision=1.00, context_recall=0.50, abstencion=no
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q17 kag: faithfulness=0.78, answer_relevancy=0.76, context_precision=0.20, context_recall=0.50, abstencion=no
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    abstencion: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q17 rag: faithfulness=0.75, answer_relevancy=0.97, context_precision=0.00, context_recall=0.00, abstencion=no
+Q18 kag: faithfulness=0.82, answer_relevancy=0.79, context_precision=0.00, context_recall=0.00, abstencion=si
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    abstencion: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+Q18 rag: faithfulness=1.00, answer_relevancy=0.89, context_precision=0.00, context_recall=0.00, abstencion=si
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    context_precision: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    context_precision: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 20s
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    context_recall: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+Q19 kag: faithfulness=1.00, answer_relevancy=0.89, context_precision=0.00, context_recall=0.33, abstencion=no
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    faithfulness: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    faithfulness: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 20s
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    faithfulness: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 30s
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    faithfulness: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 40s
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    context_recall: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+Q19 rag: faithfulness=1.00, answer_relevancy=0.86, context_precision=0.00, context_recall=0.00, abstencion=no
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    context_precision: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q20 kag: faithfulness=1.00, answer_relevancy=0.81, context_precision=0.00, context_recall=0.50, abstencion=si
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    faithfulness: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    context_recall: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    context_recall: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 20s
+Q20 rag: faithfulness=0.00, answer_relevancy=0.86, context_precision=0.00, context_recall=0.50, abstencion=si
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    answer_relevancy: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q21 kag: faithfulness=1.00, answer_relevancy=0.94, context_precision=1.00, context_recall=1.00, abstencion=no
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    faithfulness: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    answer_relevancy: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    context_precision: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+Q21 rag: faithfulness=1.00, answer_relevancy=0.93, context_precision=1.00, context_recall=1.00, abstencion=no
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    abstencion: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+Q22 kag: faithfulness=0.86, answer_relevancy=0.81, context_precision=0.00, context_recall=0.00, abstencion=si
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+API call failed on attempt 1 (ServerError)
+Max retries exceeded. Total attempts: 1 (ServerError)
+    abstencion: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar -> reintento en 10s
+Q22 rag: faithfulness=0.60, answer_relevancy=0.88, context_precision=0.00, context_recall=0.00, abstencion=si
+Q23 kag: faithfulness=1.00, answer_relevancy=0.78, context_precision=0.00, context_recall=0.00, abstencion=no
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q23 rag: faithfulness=1.00, answer_relevancy=0.95, context_precision=0.00, context_recall=0.00, abstencion=no
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    context_precision: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q24 kag: faithfulness=0.76, answer_relevancy=0.86, context_precision=0.67, context_recall=1.00, abstencion=no
+Q24 rag: faithfulness=0.67, answer_relevancy=0.70, context_precision=0.00, context_recall=0.50, abstencion=no
+API call failed on attempt 1 (ClientError)
+Max retries exceeded. Total attempts: 1 (ClientError)
+    abstencion: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For -> reintento en 65s
+Q25 kag: abstencion=si
+Q25 rag: abstencion=si
+Q26 kag: abstencion=si
+Q26 rag: abstencion=si
+Q27 kag: abstencion=si
+Q27 rag: abstencion=si
+Q28 kag: abstencion=si
+Q28 rag: abstencion=si
+Q29 kag: abstencion=si
+Q29 rag: abstencion=si
+Q30 kag: abstencion=si
+Q30 rag: abstencion=si
+=== evaluar programado (flash-lite): terminó (código 0) Sun Dec 13 09:32:42 2026

@@ -53,8 +53,74 @@
       "input_tokens": 3501970,
       "output_tokens": 568180,
       "files": 8000
+    },
+    {
+      "date": "2026-11-21T17:33:26.398444+00:00",
+      "input_tokens": 3255196,
+      "output_tokens": 541205,
+      "files": 10000
+    },
+    {
+      "date": "2026-11-21T18:01:37.072710+00:00",
+      "input_tokens": 1452809,
+      "output_tokens": 242152,
+      "files": 11000
+    },
+    {
+      "date": "2026-11-21T23:45:38.560821+00:00",
+      "input_tokens": 4157677,
+      "output_tokens": 678132,
+      "files": 13000
+    },
+    {
+      "date": "2026-11-21T23:49:24.554099+00:00",
+      "input_tokens": 141608,
+      "output_tokens": 28355,
+      "files": 14000
+    },
+    {
+      "date": "2026-11-22T03:31:52.517187+00:00",
+      "input_tokens": 5082813,
+      "output_tokens": 705246,
+      "files": 16000
+    },
+    {
+      "date": "2026-11-22T03:55:57.146561+00:00",
+      "input_tokens": 293493,
+      "output_tokens": 38955,
+      "files": 16000
+    },
+    {
+      "date": "2026-12-01T01:49:50.349978+00:00",
+      "input_tokens": 2099860,
+      "output_tokens": 182395,
+      "files": 19000
+    },
+    {
+      "date": "2026-12-01T01:52:58.491423+00:00",
+      "input_tokens": 321704,
+      "output_tokens": 22690,
+      "files": 20000
+    },
+    {
+      "date": "2026-12-01T02:48:34.761120+00:00",
+      "input_tokens": 1425046,
+      "output_tokens": 120195,
+      "files": 20051
+    },
+    {
+      "date": "2026-12-01T02:54:36.553680+00:00",
+      "input_tokens": 658324,
+      "output_tokens": 61704,
+      "files": 20051
+    },
+    {
+      "date": "2026-12-01T02:56:58.308260+00:00",
+      "input_tokens": 296336,
+      "output_tokens": 18953,
+      "files": 20051
     }
   ],
-  "total_input_tokens": 11728073,
-  "total_output_tokens": 1374008
+  "total_input_tokens": 30912939,
+  "total_output_tokens": 4013990
 }
